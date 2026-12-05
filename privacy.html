@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidade — PodSync</title>
+  <meta name="description" content="Política de Privacidade do aplicativo PodSync para Android." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav is-scrolled">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__brand">
+        <img src="assets/logo-512.png" alt="PodSync" class="nav__logo" width="28" height="28" />
+        <span>PodSync</span>
+      </a>
+      <a href="index.html" class="btn btn--glass btn--sm pressable">← Voltar ao site</a>
+    </div>
+  </header>
+
+  <main class="container legal-main">
+    <span class="eyebrow">Privacidade &amp; Transparência</span>
+    <h1 class="section-title">Política de Privacidade</h1>
+    <p class="section-lead">Última atualização: Dezembro de 2026 • Aplicativo: PodSync (<code>com.podsync.airpods</code>)</p>
+
+    <article class="legal-card">
+      <h2>1. Resumo (Privacy-First)</h2>
+      <p>
+        O <strong>PodSync</strong> foi projetado para funcionar 100% localmente no seu dispositivo Android. Não coletamos, não armazenamos em servidores externos e não vendemos dados pessoais, áudio, localização ou histórico de chamadas.
+      </p>
+
+      <h2>2. Permissões utilizadas e finalidade</h2>
+      <ul>
+        <li><strong>Bluetooth (Dispositivos Próximos):</strong> usada exclusivamente para comunicação local com seus AirPods (leitura de bateria, controle de ruído, detecção de ouvido e sensores de movimento).</li>
+        <li><strong>Sobrepor outros apps (SYSTEM_ALERT_WINDOW — opcional):</strong> usada apenas quando o usuário ativa o popup flutuante ao abrir o estojo dos AirPods.</li>
+        <li><strong>Acesso a Notificações (NotificationListenerService — opcional):</strong> usada exclusivamente para detectar chamadas recebidas (Telefone/WhatsApp) e permitir atender ou recusar com gestos de cabeça. Nenhum conteúdo de mensagem ou notificação é armazenado ou enviado pela internet.</li>
+        <li><strong>Serviço em Segundo Plano (Foreground Service):</strong> mantém a conexão Bluetooth AAP estável e atualiza a bateria em tempo real.</li>
+      </ul>
+
+      <h2>3. Compras e Assinaturas (Google Play Billing)</h2>
+      <p>
+        Pagamentos e assinaturas do <strong>PodSync Pro</strong> são processados integralmente pela <strong>Google Play Store</strong>. O PodSync não tem acesso a dados de cartão de crédito ou informações financeiras; apenas consulta o status da licença via Google Play Billing Library.
+      </p>
+
+      <h2>4. Compartilhamento de dados</h2>
+      <p>
+        Não compartilhamos dados com terceiros, redes de anúncios ou corretores de dados. O aplicativo não exibe anúncios.
+      </p>
+
+      <h2>5. English Summary (Google Play Global Compliance)</h2>
+      <p>
+        <strong>PodSync</strong> processes all Bluetooth telemetry, battery levels, head-tracking sensor data, and optional call-gesture notifications strictly on-device. We do not collect, transmit, store, or sell personal data. Optional permissions (<code>SYSTEM_ALERT_WINDOW</code> for the case-open popup and <code>NotificationListenerService</code> for hands-free call gestures) are requested only after clear in-app disclosure and can be revoked at any time in Android Settings. All subscriptions and purchases are handled exclusively by Google Play Billing.
+      </p>
+
+      <h2>6. Contato</h2>
+      <p>
+        Em caso de dúvidas sobre privacidade ou solicitações relacionadas à LGPD/GDPR, entre em contato pelo e-mail:
+        <a href="mailto:contato@podsync.app" style="color: var(--accent-blue);">contato@podsync.app</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© 2026 PodSync.</p>
+      <div class="footer__links">
+        <a href="index.html">Início</a>
+        <a href="mailto:contato@podsync.app">Suporte</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

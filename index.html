@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PodSync — AirPods completos no Android</title>
+  <meta name="description" content="Controle de Ruído nativo, bateria exata em tempo real, Áudio Espacial com Head Tracking, Gestos de Cabeça para WhatsApp e popup ao abrir o estojo — feito para AirPods no Android." />
+  <meta name="theme-color" content="#000000" />
+  <meta property="og:title" content="PodSync — AirPods completos no Android" />
+  <meta property="og:description" content="Desbloqueie ANC, Adaptativo, Transparência, bateria 1% exata, Áudio Espacial e Gestos de Cabeça nos seus AirPods no Android." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/logo-512.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <!-- Translucent Floating Navigation -->
+  <header class="nav" id="mainNav">
+    <div class="nav__inner">
+      <a href="#top" class="nav__brand" aria-label="PodSync">
+        <img src="assets/logo-512.png" alt="PodSync" class="nav__logo" width="28" height="28" />
+        <span>PodSync</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Navegação principal">
+        <a href="#demo" class="nav__link" data-i18n="nav_demo">Demo ao vivo</a>
+        <a href="#features" class="nav__link" data-i18n="nav_features">Recursos</a>
+        <a href="#pricing" class="nav__link" data-i18n="nav_pricing">Preços</a>
+        <a href="privacy.html" class="nav__link" data-i18n="nav_privacy">Privacidade</a>
+      </nav>
+
+      <div class="nav__actions">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" class="lang-switch__btn is-active" data-lang="pt">PT</button>
+          <button type="button" class="lang-switch__btn" data-lang="en">EN</button>
+        </div>
+        <a href="#pricing" class="btn btn--primary btn--sm pressable" data-i18n="nav_cta">Baixar</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="container hero__content">
+        <div class="hero__pill">
+          <span class="hero__pill-badge" data-i18n="hero_pill_badge">Tecnologia Exclusiva</span>
+          <span data-i18n="hero_pill">AirPods Pro 2, AirPods 4 &amp; Max no Android</span>
+        </div>
+
+        <h1 class="display-title" data-i18n="hero_title">Seus AirPods.<br />Finalmente completos no Android.</h1>
+
+        <p class="hero__subtitle" data-i18n="hero_sub">
+          Controle de Modo e bateria exata grátis para sempre. No Pro Vitalício, ganhe Play/Pause instantâneo sem delay ao tirar o fone, Áudio Espacial, Gestos de Cabeça no WhatsApp e popup ao abrir o estojo.
+        </p>
+
+        <div class="hero__cta-row">
+          <a href="#pricing" class="btn btn--primary pressable" data-i18n="hero_cta_play">Em breve na Google Play</a>
+          <button type="button" class="btn btn--glass pressable" id="openSheetBtn" data-i18n="hero_cta_popup">
+            Testar popup do estojo
+          </button>
+        </div>
+
+        <!-- Live 60fps Animated App Showcase (auto-cycles modes + zero-delay ear pause like a crisp video/GIF, also interactive!) -->
+        <div class="hero__visual">
+          <div class="app-preview" id="heroAppPreview" aria-label="Demonstração animada do aplicativo PodSync">
+            <div class="app-preview__glow" id="heroPreviewGlow" aria-hidden="true"></div>
+
+            <div class="app-preview__top">
+              <div class="app-preview__device">
+                <img src="assets/logo-512.png" alt="" class="app-preview__mini-icon" width="24" height="24" />
+                <div class="app-preview__titles">
+                  <span class="app-preview__name">AirPods Pro</span>
+                  <span class="app-preview__conn">
+                    <span class="app-preview__dot"></span>
+                    <span data-i18n="hero_live_conn">Conectado</span>
+                  </span>
+                </div>
+              </div>
+              <div class="app-preview__event-pill" id="heroEventPill">
+                <span id="heroEventIcon">🎧</span>
+                <span id="heroEventText" data-i18n="hero_ev_anc">ANC Ativo</span>
+              </div>
+            </div>
+
+            <div class="app-preview__stage">
+              <img
+                src="assets/airpods_hero_dark.png"
+                alt="AirPods Pro 2 no PodSync"
+                class="app-preview__img"
+                width="460"
+                height="260"
+                loading="eager"
+              />
+            </div>
+
+            <!-- Live Battery + Ear Status -->
+            <div class="app-preview__bats">
+              <div class="bat-cell">
+                <span class="bat-cell__label" data-i18n="side_left">Esquerdo</span>
+                <span class="bat-cell__val">98%</span>
+                <div class="bat-cell__bar"><div class="bat-cell__fill" style="width: 98%;"></div></div>
+                <span class="bat-cell__ear" id="heroEarLeft" data-i18n="ear_in">No ouvido</span>
+              </div>
+              <div class="bat-cell">
+                <span class="bat-cell__label" data-i18n="side_right">Direito</span>
+                <span class="bat-cell__val">96%</span>
+                <div class="bat-cell__bar"><div class="bat-cell__fill" style="width: 96%;"></div></div>
+                <span class="bat-cell__ear" id="heroEarRight" data-i18n="ear_in">No ouvido</span>
+              </div>
+              <div class="bat-cell">
+                <span class="bat-cell__label" data-i18n="side_case">Estojo</span>
+                <span class="bat-cell__val">84% ⚡</span>
+                <div class="bat-cell__bar"><div class="bat-cell__fill" style="width: 84%;"></div></div>
+                <span class="bat-cell__ear bat-cell__ear--muted" data-i18n="ear_charging">Carregando</span>
+              </div>
+            </div>
+
+            <!-- Animated Mode Control Bar inside Hero App Preview -->
+            <div class="app-preview__mode-wrap">
+              <div class="app-preview__mode-head">
+                <span data-i18n="nc_title_short">Controle de Modo</span>
+                <span class="app-preview__live-badge" data-i18n="hero_live_badge">AO VIVO</span>
+              </div>
+              <div class="noise-control noise-control--hero" id="heroModeControl" role="tablist" aria-label="Controle de Modo">
+                <div class="noise-control__thumb" id="heroModeThumb" aria-hidden="true"></div>
+                <button type="button" class="noise-control__btn" role="tab" data-hmode="0" data-i18n="nc_off">Desativado</button>
+                <button type="button" class="noise-control__btn" role="tab" data-hmode="1" data-i18n="nc_transp">Transparência</button>
+                <button type="button" class="noise-control__btn" role="tab" data-hmode="2" data-i18n="nc_adapt">Adaptativo</button>
+                <button type="button" class="noise-control__btn is-active" role="tab" data-hmode="3" data-i18n="nc_anc">ANC</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live Demo Stage -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="center-header reveal">
+          <span class="eyebrow" data-i18n="demo_eyebrow">Demo ao vivo</span>
+          <h2 class="section-title" data-i18n="demo_title">Sinta a fluidez antes de instalar.</h2>
+          <p class="section-lead" data-i18n="demo_lead">
+            Toque nos modos ou simule tirar um fone do ouvido abaixo. Resposta instantânea em 0ms, sem atrasos e com física real.
+          </p>
+        </div>
+
+        <div class="demo-grid">
+          <!-- Interactive Noise Control -->
+          <article class="card reveal">
+            <span class="card__tag card__tag--free" data-i18n="tag_free">Grátis para sempre</span>
+            <h3 class="card__title" data-i18n="nc_title">Controle de Modo Nativo</h3>
+            <p class="card__desc" data-i18n="nc_desc">
+              Alterne instantaneamente entre Desativado, Transparência, Áudio Adaptativo e Cancelamento Ativo de Ruído com nossa tecnologia exclusiva de conexão nativa.
+            </p>
+
+            <div class="noise-control" id="noiseControl" role="tablist" aria-label="Controle de Ruído">
+              <div class="noise-control__thumb" id="noiseThumb" aria-hidden="true"></div>
+              <button type="button" class="noise-control__btn" role="tab" data-mode="0" data-i18n="nc_off">Desativado</button>
+              <button type="button" class="noise-control__btn" role="tab" data-mode="1" data-i18n="nc_transp">Transparência</button>
+              <button type="button" class="noise-control__btn" role="tab" data-mode="2" data-i18n="nc_adapt">Adaptativo</button>
+              <button type="button" class="noise-control__btn is-active" role="tab" data-mode="3" data-i18n="nc_anc">ANC</button>
+            </div>
+
+            <div class="noise-status">
+              <span class="noise-status__text" id="noiseStatusText" data-i18n="nc_status_3">
+                Cancelamento Ativo bloqueando ruído externo em tempo real.
+              </span>
+              <div class="noise-waves" id="noiseWaves" aria-hidden="true">
+                <span style="height: 8px;"></span>
+                <span style="height: 14px;"></span>
+                <span style="height: 10px;"></span>
+                <span style="height: 6px;"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Interactive Zero-Delay Auto Play/Pause Demo (PRIMARY PRO HIGHLIGHT) -->
+          <article class="card reveal">
+            <span class="card__tag card__tag--pro">PodSync Pro • 0ms</span>
+            <h3 class="card__title" data-i18n="ear_demo_title">Play e Pause Automático Sem Delay</h3>
+            <p class="card__desc" data-i18n="ear_demo_desc">
+              Tirou um fone do ouvido? A música pausa no mesmo milissegundo. Colocou de volta? Retoma instantaneamente no Spotify, Deezer ou YouTube.
+            </p>
+
+            <div class="ear-demo" id="earDemo">
+              <div class="ear-demo__player">
+                <div class="ear-demo__play-badge" id="earPlayBadge">▶</div>
+                <div class="ear-demo__track">
+                  <strong id="earPlayerStatus" data-i18n="ear_playing">Tocando agora • 0ms</strong>
+                  <span data-i18n="ear_player_sub">Spotify • Deezer • YouTube Music</span>
+                </div>
+                <div class="ear-demo__eq is-playing" id="earEq" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div class="ear-demo__pods">
+                <button type="button" class="ear-pod-btn is-in pressable" id="demoPodLeft" aria-pressed="true">
+                  <span class="ear-pod-btn__side" data-i18n="side_left">Esquerdo</span>
+                  <span class="ear-pod-btn__state" id="demoPodLeftState" data-i18n="ear_in">No ouvido</span>
+                </button>
+                <button type="button" class="ear-pod-btn is-in pressable" id="demoPodRight" aria-pressed="true">
+                  <span class="ear-pod-btn__side" data-i18n="side_right">Direito</span>
+                  <span class="ear-pod-btn__state" id="demoPodRightState" data-i18n="ear_in">No ouvido</span>
+                </button>
+              </div>
+              <p class="ear-demo__hint" data-i18n="ear_demo_hint">Toque em um fone para simular tirar ou colocar no ouvido</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Grid Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="center-header reveal">
+          <span class="eyebrow" data-i18n="feat_eyebrow">Tudo em um só lugar</span>
+          <h2 class="section-title" data-i18n="feat_title">Tecnologia exclusiva para seus AirPods.</h2>
+          <p class="section-lead" data-i18n="feat_lead">
+            Sem gambiarras, sem root e sem anúncios. Comunicação direta de baixíssima latência pensada para parecer nativa no Android.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-card--wide reveal">
+            <div>
+              <div class="bento-card__icon" aria-hidden="true">✨</div>
+              <span class="card__tag card__tag--pro">PodSync Pro</span>
+              <h3 class="bento-card__title" data-i18n="bento_popup_t">Popup instantâneo ao abrir o estojo</h3>
+              <p class="bento-card__desc" data-i18n="bento_popup_d">
+                Abra a tampa dos AirPods em qualquer tela do Android e veja o cartão flutuante com a bateria exata do lado esquerdo, direito e estojo — arraste para baixo para dispensar com física real.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-card__icon" aria-hidden="true">🔔</div>
+              <span class="card__tag card__tag--free" data-i18n="tag_free">Grátis</span>
+              <h3 class="bento-card__title" data-i18n="bento_notif_t">Notificação interativa estilizada</h3>
+              <p class="bento-card__desc" data-i18n="bento_notif_d">
+                Veja a bateria de cada fone e do estojo e troque entre Off, Transparência, Adaptativo e ANC em 1 toque direto pela barra de notificações — sem nem abrir o app.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-card__icon" aria-hidden="true">🔋</div>
+              <span class="card__tag card__tag--free" data-i18n="tag_free">Grátis</span>
+              <h3 class="bento-card__title" data-i18n="bento_bat_t">Bateria 1% exata</h3>
+              <p class="bento-card__desc" data-i18n="bento_bat_d">
+                Leitura precisa de cada fone e do estojo, com indicador de carregamento e detecção de qual lado está no ouvido.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-card__icon" aria-hidden="true">🎧</div>
+              <span class="card__tag card__tag--pro">PodSync Pro</span>
+              <h3 class="bento-card__title" data-i18n="spatial_title">Áudio Espacial &amp; Head Tracking</h3>
+              <p class="bento-card__desc" data-i18n="spatial_desc">
+                Leitura real dos sensores de movimento dos AirPods para ancorar o som no espaço em apps como Spotify, Deezer e YouTube.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-card__icon" aria-hidden="true">📞</div>
+              <span class="card__tag card__tag--pro">PodSync Pro</span>
+              <h3 class="bento-card__title" data-i18n="bento_gest_t">Gestos de Cabeça</h3>
+              <p class="bento-card__desc" data-i18n="bento_gest_d">
+                Acene com a cabeça para atender ou balance para recusar chamadas no WhatsApp e no Telefone sem tocar no celular.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-card__icon" aria-hidden="true">🗣️</div>
+              <span class="card__tag card__tag--pro">PodSync Pro</span>
+              <h3 class="bento-card__title" data-i18n="bento_conv_t">Áudio Inteligente</h3>
+              <p class="bento-card__desc" data-i18n="bento_conv_d">
+                Detecção de Conversa, Volume Personalizado, ANC em 1 Fone, Buscar AirPods e Teste de Encaixe das Pontas.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-card__icon" aria-hidden="true">🌍</div>
+              <h3 class="bento-card__title" data-i18n="bento_lang_t">Pronto para o mundo em 8 idiomas</h3>
+              <p class="bento-card__desc" data-i18n="bento_lang_d">
+                Interface e notificações traduzidas nativamente para os maiores mercados de usuários Apple &amp; Android.
+              </p>
+              <div class="lang-chips">
+                <span class="lang-chip">English</span>
+                <span class="lang-chip">Português</span>
+                <span class="lang-chip">Español</span>
+                <span class="lang-chip">日本語</span>
+                <span class="lang-chip">한국어</span>
+                <span class="lang-chip">Deutsch</span>
+                <span class="lang-chip">Français</span>
+                <span class="lang-chip">简体中文</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="center-header reveal">
+          <span class="eyebrow" data-i18n="price_eyebrow">Sem mensalidade</span>
+          <h2 class="section-title" data-i18n="price_title">Essencial grátis. Pro vitalício em pagamento único.</h2>
+          <p class="section-lead" data-i18n="price_lead">
+            Sem assinaturas recorrentes. Pague uma única vez pela Google Play e desbloqueie todos os recursos Pro para sempre.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Free Plan -->
+          <article class="price-card reveal">
+            <div class="price-card__head">
+              <h3 class="price-card__name" data-i18n="free_name">PodSync Grátis</h3>
+            </div>
+            <div class="price-card__amount" id="freePrice">R$ 0</div>
+            <p class="price-card__period" data-i18n="free_period">Para sempre • Sem anúncios</p>
+            <ul class="price-card__list">
+              <li><span class="price-card__check">✓</span><span data-i18n="free_f1">Bateria exata (Esquerdo, Direito e Estojo)</span></li>
+              <li><span class="price-card__check">✓</span><span data-i18n="free_f2">Cancelamento Ativo de Ruído (ANC)</span></li>
+              <li><span class="price-card__check">✓</span><span data-i18n="free_f3">Modo Transparência, Adaptativo e Desativado</span></li>
+              <li><span class="price-card__check">✓</span><span data-i18n="free_f4">Notificação estilizada com controles rápidos e renomear AirPods</span></li>
+            </ul>
+            <a href="mailto:contato@podsync.app?subject=PodSync%20Acesso%20Antecipado" class="btn btn--glass pressable" data-i18n="free_cta">
+              Entrar no acesso antecipado
+            </a>
+          </article>
+
+          <!-- Pro Lifetime Plan -->
+          <article class="price-card price-card--pro reveal">
+            <div class="price-card__head">
+              <h3 class="price-card__name" data-i18n="pro_name">PodSync Pro</h3>
+              <span class="price-card__badge" data-i18n="pro_badge">Vitalício</span>
+            </div>
+            <div class="price-card__amount" id="proPrice">R$ 59,90</div>
+            <p class="price-card__period" id="proPeriod" data-i18n="pro_period">pagamento único • Sem mensalidade</p>
+            <ul class="price-card__list">
+              <li><span class="price-card__check">✓</span><span data-i18n="pro_f1">Tudo do plano Grátis</span></li>
+              <li><span class="price-card__check">✓</span><span data-i18n="pro_f2">Play e Pause instantâneo ao tirar ou colocar o fone (zero delay)</span></li>
+              <li><span class="price-card__check">✓</span><span data-i18n="pro_f3">Áudio Espacial + Head Tracking em qualquer app</span></li>
+              <li><span class="price-card__check">✓</span><span data-i18n="pro_f4">Gestos de Cabeça para chamadas (WhatsApp e Telefone)</span></li>
+              <li><span class="price-card__check">✓</span><span data-i18n="pro_f5">Popup flutuante ao abrir o estojo sobre qualquer tela</span></li>
+              <li><span class="price-card__check">✓</span><span data-i18n="pro_f6">Detecção de Conversa, ANC em 1 Fone, Buscar &amp; Teste de Encaixe</span></li>
+            </ul>
+            <button type="button" class="btn btn--primary pressable" id="proDemoBtn" data-i18n="pro_cta">
+              Ver experiência Pro ao vivo
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="yearNow">2026</span> PodSync. <span data-i18n="footer_disclaimer">Projeto independente. Apple e AirPods são marcas registradas da Apple Inc.</span></p>
+      <div class="footer__links">
+        <a href="privacy.html" data-i18n="nav_privacy">Privacidade</a>
+        <a href="mailto:contato@podsync.app" data-i18n="footer_support">Suporte</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Physically Draggable Apple-Style Case-Open Sheet -->
+  <div class="sheet-scrim" id="sheetScrim" aria-hidden="true">
+    <div class="apple-sheet" id="appleSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="apple-sheet__handle" aria-hidden="true"></div>
+      <div class="apple-sheet__header">
+        <h2 class="apple-sheet__title" id="sheetTitle">AirPods Pro de Thiago</h2>
+        <p class="apple-sheet__sub">AirPods Pro 2 (USB-C)</p>
+        <button type="button" class="apple-sheet__close pressable" id="closeSheetBtn" aria-label="Fechar">✕</button>
+      </div>
+
+      <img
+        src="assets/airpods_popup_light.png"
+        alt="AirPods Pro 2 no estojo aberto"
+        class="apple-sheet__img"
+        width="240"
+        height="158"
+      />
+
+      <div class="apple-sheet__bats">
+        <div>
+          <div class="apple-sheet__bat-lbl" data-i18n="side_left">Esquerdo</div>
+          <div class="apple-sheet__bat-val">98%</div>
+          <div class="apple-sheet__bat-track"><div class="apple-sheet__bat-fill" style="width: 98%;"></div></div>
+        </div>
+        <div>
+          <div class="apple-sheet__bat-lbl" data-i18n="side_right">Direito</div>
+          <div class="apple-sheet__bat-val">96%</div>
+          <div class="apple-sheet__bat-track"><div class="apple-sheet__bat-fill" style="width: 96%;"></div></div>
+        </div>
+        <div>
+          <div class="apple-sheet__bat-lbl" data-i18n="side_case">Estojo</div>
+          <div class="apple-sheet__bat-val">84% ⚡</div>
+          <div class="apple-sheet__bat-track"><div class="apple-sheet__bat-fill" style="width: 84%;"></div></div>
+        </div>
+      </div>
+
+      <button type="button" class="apple-sheet__cta pressable" id="sheetActionBtn" data-i18n="sheet_cta">
+        Ajustes
+      </button>
+    </div>
+  </div>
+
+  <script src="app.js?v=5" defer></script>
+</body>
+</html>
