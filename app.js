@@ -620,6 +620,7 @@
       pro_f6: 'Detecção de Conversa, ANC em 1 Fone, Buscar & Teste de Encaixe',
       pro_cta: 'Ver experiência Pro ao vivo',
       footer_disclaimer: 'Projeto independente. Apple e AirPods são marcas registradas da Apple Inc.',
+      footer_terms: 'Termos',
       footer_support: 'Suporte',
       sheet_cta: 'Ajustes',
       prices: { free: 'R$ 0', pro: 'R$ 59,90' }
@@ -711,6 +712,7 @@
       pro_f6: 'Conversation Awareness, One-Bud ANC, Find My & Fit Test',
       pro_cta: 'Preview Pro experience live',
       footer_disclaimer: 'Independent project. Apple and AirPods are registered trademarks of Apple Inc.',
+      footer_terms: 'Terms',
       footer_support: 'Support',
       sheet_cta: 'Settings',
       prices: { free: '$0', pro: '$14.99' }
