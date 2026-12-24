@@ -623,7 +623,7 @@
       footer_terms: 'Termos',
       footer_support: 'Suporte',
       sheet_cta: 'Ajustes',
-      prices: { free: 'R$ 0', pro: 'R$ 59,90' }
+      prices: { free: 'R$ 0', pro: 'R$ 39,90' }
     },
     en: {
       nav_demo: 'Live Demo',
@@ -715,7 +715,7 @@
       footer_terms: 'Terms',
       footer_support: 'Support',
       sheet_cta: 'Settings',
-      prices: { free: '$0', pro: '$14.99' }
+      prices: { free: '$0', pro: '$9.99' }
     }
   };
 
