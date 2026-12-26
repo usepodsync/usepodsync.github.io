@@ -40,9 +40,9 @@
         <li><strong>Serviço em Segundo Plano (Foreground Service):</strong> mantém a conexão Bluetooth AAP estável e atualiza a bateria em tempo real.</li>
       </ul>
 
-      <h2>3. Compras e Assinaturas (Google Play Billing)</h2>
+      <h2>3. Compras, Teste Grátis, Analytics e Validação de Licença</h2>
       <p>
-        Pagamentos e assinaturas do <strong>PodSync Pro</strong> são processados integralmente pela <strong>Google Play Store</strong>. O PodSync não tem acesso a dados de cartão de crédito ou informações financeiras; apenas consulta o status da licença via Google Play Billing Library.
+        Pagamentos do <strong>PodSync Pro</strong> são processados integralmente pela <strong>Google Play Store</strong>. Ao ativar o teste grátis de 3 dias ou validar uma licença Pro, o app envia via <strong>HTTPS</strong> um identificador do dispositivo e um atestado do <strong>Google Play Integrity</strong> ao nosso servidor de licenças exclusivamente para validação da licença/teste e prevenção a fraudes (armazenado apenas como hash criptográfico irreversível e nunca compartilhado com terceiros). Também utilizamos o <strong>Firebase Analytics</strong> (com ID de publicidade e personalização de anúncios desativados) apenas para métricas agregadas de uso do app. Não exibimos anúncios.
       </p>
 
       <h2>4. Compartilhamento de dados</h2>
@@ -52,7 +52,7 @@
 
       <h2>5. English Summary (Google Play Global Compliance)</h2>
       <p>
-        <strong>PodSync</strong> processes all Bluetooth telemetry, battery levels, head-tracking sensor data, and optional call-gesture notifications strictly on-device. We do not collect, transmit, store, or sell personal data. Optional permissions (<code>SYSTEM_ALERT_WINDOW</code> for the case-open popup and <code>NotificationListenerService</code> for hands-free call gestures) are requested only after clear in-app disclosure and can be revoked at any time in Android Settings. All subscriptions and purchases are handled exclusively by Google Play Billing.
+        <strong>PodSync</strong> processes all Bluetooth telemetry, battery levels, head-tracking sensor data, and optional call-gesture notifications strictly on-device, with zero ads. We use <strong>Firebase Analytics</strong> (with Advertising ID and ad personalization disabled) strictly for aggregate app usage metrics. When activating the optional 3-day free trial or verifying a Pro purchase, the app transmits a device identifier and Google Play Integrity attestation over HTTPS to our license server solely for license/trial verification and fraud prevention (stored only as an irreversible cryptographic hash, never shared with third parties). Optional permissions (<code>SYSTEM_ALERT_WINDOW</code> for the case-open popup and <code>NotificationListenerService</code> for hands-free call gestures) are requested only after clear in-app disclosure and can be revoked at any time in Android Settings. All purchases are handled exclusively by Google Play Billing.
       </p>
 
       <h2>6. Contato</h2>
